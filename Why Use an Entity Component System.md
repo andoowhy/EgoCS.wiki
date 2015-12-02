@@ -1,5 +1,3 @@
-# Why Use an Entity Component System?
-
 ## We Got Lost
 
 In my last year of college, for one of my final group projects, my team ran head-first into the limitations of [Unity3D's GameObject / Component Relationship](http://docs.unity3d.com/Manual/TheGameObject-ComponentRelationship.html).
