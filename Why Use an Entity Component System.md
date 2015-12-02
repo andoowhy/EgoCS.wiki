@@ -132,7 +132,7 @@ We can easily translate this rigid, highly-coupled `PlayerComponent` into EgoCS:
 		}
     }
 
-# How Does An ECS Help?
+## How Does An ECS Help?
 
 Simply put, ECSs keep everything maximally-decoupled and flexible; it separates Data and Logic into Components and Systems, respectively.
 
