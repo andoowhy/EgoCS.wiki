@@ -6,9 +6,9 @@ We were working on a competitive local-multiplayer king-of-the-kill brawler, ins
 
 We split these mechanics up into reasonable components: 
 
-- `MovementComponent`
-- `AttackComponent`
-- `DashComponent`
+* `MovementComponent`
+* `AttackComponent`
+* `DashComponent`
 
 Everything was great... until we wanted to combine mechanics. We wanted to make a super-attack: when players input the correct combo, they would attack *and* dash into their enemy, dealing more damage & sending them flying backwards.
 
@@ -20,52 +20,56 @@ I knew there had to be better way.
 
 In some spare time, after I had graduated, I puttered around with our code and the "cleanest" solution I came up with (before I learned about ECS) was to move *all* of the logic out the Movement, Attack and Dask Components into a new Player Component:
 
-    // PlayerComponent.cs	
-	[RequireComponent(typeof(MovementComponent)]
-    [RequireComponent(typeof(AttackComponent)]
-    [RequireComponent(typeof(DashComponent)]
-    public class PlayerComponent : MonoBehaviour
+```C#
+// PlayerComponent.cs
+using UnityEngine;
+	
+[RequireComponent(typeof(MovementComponent)]
+[RequireComponent(typeof(AttackComponent)]
+[RequireComponent(typeof(DashComponent)]
+public class PlayerComponent : MonoBehaviour
+{
+	MovementComponent movement;
+	AttackComponent attack;
+	DashComponent dash;
+	
+	void Start()
 	{
-		MovementComponent movement;
-		AttackComponent attack;
-		DashComponent dash;
-		
-		void Start()
-		{
-				movement = GetComponent<MovementComponent>();
-				attack = GetComponent<AttackComponent>();
-				dash = GetComponent<DashComponent>();
-		}
-		
-		void Update()
-		{
-			UpdateMovement();
-			UpdateAttack();
-			UpdateDash();
-			UpdateSuperAttack();
-		}
-		
-		void UpdateMovement()
-		{
-			...	
-		}
-		
-		void UpdateAttack()
-		{
-			...	
-		}
-		
-		void UpdateDash()
-		{
-			...	
-		}
-		
-		void UpdateSuperAttack()
-		{
-			// Uses movement, attack & dash, no problem!
-			...	
-		}
+			movement = GetComponent<MovementComponent>();
+			attack = GetComponent<AttackComponent>();
+			dash = GetComponent<DashComponent>();
 	}
+	
+	void Update()
+	{
+		UpdateMovement();
+		UpdateAttack();
+		UpdateDash();
+		UpdateSuperAttack();
+	}
+	
+	void UpdateMovement()
+	{
+		...	
+	}
+	
+	void UpdateAttack()
+	{
+		...	
+	}
+	
+	void UpdateDash()
+	{
+		...	
+	}
+	
+	void UpdateSuperAttack()
+	{
+		// Uses movement, attack & dash, no problem!
+		...	
+	}
+}
+```
 
 This put all of the player logic in one, centralized place while still keeping the Components (and therefore their data) separate! However, `RequireComponent()` creates highly-coupled, inflexible code: if I made changes to any of these Components, I would need to triple-check that these changes didn't break the `PlayerComponent`.
 
@@ -73,64 +77,67 @@ This put all of the player logic in one, centralized place while still keeping t
 
 We can easily translate this rigid, highly-coupled `PlayerComponent` into EgoCS: we split the logic / mechanics into discrete systems:
 
-    // MovementSystem.cs
-	public class MovementSystem : EgoSystem<MovementComponent>
-    {
-		public override void Update()
-		{
-			...	
-		}
+```C#
+// MovementSystem.cs
+public class MovementSystem : EgoSystem<MovementComponent>
+{
+    public override void Update()
+	{
+		...	
 	}
-	
-	// AttackSystem.cs
-	public class AttackSystem : EgoSystem<AttackComponent>
-    {
-		public override void Update()
-		{
-			...	
-		}
-	}
-	
-	// DashSystem.cs
-	public class DashSystem : EgoSystem<DashComponent>
-    {
-		public override void Update()
-		{
-			...	
-		}
-	}
-	
-	// SuperAttackSystem.cs
-	public class SuperAttackSystem : EgoSystem<MovementComponent, AttackComponent, DashComponent>
-    {
-		public override void Update()
-		{
-			...	
-		}
-	}
-	
-	// EgoInterface.cs
-	using UnityEngine;
+}
 
-    public class EgoInterface : MonoBehaviour
+// AttackSystem.cs
+public class AttackSystem : EgoSystem<AttackComponent>
+{
+    public override void Update()
     {
-    	void Start()
-		{
-			EgoSystems.Add( new MovementSystem() );
-			EgoSystems.Add( new AttackSystem() );
-			EgoSystems.Add( new DashSystem() );
-			EgoSystems.Add( new AttackSystem() );
-			
-			EgoSystems.Start();
-			EgoEvents.Invoke();
-    	}
-    	
-    	void Update()
-		{
-			EgoSystems.Update();
-			EgoEvents.Invoke();
-		}
+        ...
     }
+}
+
+// DashSystem.cs
+public class DashSystem : EgoSystem<DashComponent>
+{
+    public override void Update()
+    {
+        ...	
+    }
+}
+
+// SuperAttackSystem.cs
+public class SuperAttackSystem : EgoSystem<MovementComponent, AttackComponent,DashComponent>
+{
+    public override void Update()
+    {
+        ...
+    }
+}
+
+// EgoInterface.cs
+using UnityEngine;
+   
+public class EgoInterface : MonoBehaviour
+{
+    void Start()
+    {
+        // Add Systems Here:
+    	EgoSystems.Add( new MovementSystem() );
+    	EgoSystems.Add( new AttackSystem() );
+    	EgoSystems.Add( new DashSystem() );
+    	EgoSystems.Add( new AttackSystem() );
+    	
+    	EgoSystems.Start();
+    	EgoEvents.Invoke();
+    }
+
+    void Update()
+    {
+	EgoSystems.Update();
+	EgoEvents.Invoke();
+    }
+}
+```
 
 ## How Does An ECS Help?
 
@@ -144,6 +151,6 @@ Changing which Components any System cares about, or the logic in any System's `
 
 A game's design is always in flux, and can be changed at any time. The only time it won't be is when the budget runs out or you're getting close to release (and even then, there's DLC). Leonardo da Vinci famously said, "Art is never finished, only abandoned".
 
-These design changes can come from anywhere: the project's scope changed, the project's budget changed, a mechanic that seemed amazing on paper turned out to be awful when implemented and played, or a mechanic needs to be *ever so slightly* tweaked (but just tweaked enough that it requires a rewrite; that was a fun three weeks).
+These design changes can come from anywhere: the project's scope changed, the project's budget changed, a mechanic that seemed amazing on paper turned out to be awful when implemented and played, or a mechanic needs to be *ever so slightly* tweaked (but *just tweaked enough* that it requires a rewrite; that was a fun three weeks).
 
-Therefore, it's in our best interest to develop and program games that won't break when functionality is added to or removed from them. The maximally-decoupled and flexible nature of an ECS does exactly that.
+Therefore, it's in our best interest to develop and program games that won't break when functionality is added to, or removed from them. The maximally-decoupled and flexible nature of an ECS does exactly that.
