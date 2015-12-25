@@ -4,7 +4,7 @@ The EgoCS Component and generated EgoCS Event Object, have corresponding names t
 
 MonoBehavior Message | EgoCS Component             | EgoCS Event
 -------------------- | --------------------------- | ---------------------
-On`[name]`           | On`[name]`Component         | `[name]`Event
+On`name`           | On`name`Component         | `name`Event
 
 For example, you could attach an `OnCollisionEnterComponent` to a GameObject. When that GameObject starts colliding with something else, Unity3D will call the `OnCollisionEnter()` method in the `OnCollisionEnterComponent`. Then, in `OnCollisionEnter()`, a new `CollisionEnterEvent` is created and added to the EgoCS Event Queue.
 
