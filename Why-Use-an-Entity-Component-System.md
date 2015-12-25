@@ -35,9 +35,9 @@ public class PlayerComponent : MonoBehaviour
 	
 	void Start()
 	{
-			movement = GetComponent<MovementComponent>();
-			attack = GetComponent<AttackComponent>();
-			dash = GetComponent<DashComponent>();
+        movement = GetComponent<MovementComponent>();
+        attack = GetComponent<AttackComponent>();
+        dash = GetComponent<DashComponent>();
 	}
 	
 	void Update()
@@ -50,23 +50,24 @@ public class PlayerComponent : MonoBehaviour
 	
 	void UpdateMovement()
 	{
-		...	
+		// ...	
 	}
 	
 	void UpdateAttack()
 	{
-		...	
+		// ...	
 	}
 	
 	void UpdateDash()
 	{
-		...	
+		// ...	
 	}
 	
 	void UpdateSuperAttack()
 	{
 		// Uses movement, attack & dash, no problem!
-		...	
+		
+        // ...	
 	}
 }
 ```
@@ -83,7 +84,7 @@ public class MovementSystem : EgoSystem<MovementComponent>
 {
     public override void Update()
 	{
-		...	
+		// ...	
 	}
 }
 
@@ -92,7 +93,7 @@ public class AttackSystem : EgoSystem<AttackComponent>
 {
     public override void Update()
     {
-        ...
+        // ...
     }
 }
 
@@ -101,7 +102,7 @@ public class DashSystem : EgoSystem<DashComponent>
 {
     public override void Update()
     {
-        ...	
+        // ...	
     }
 }
 
@@ -110,7 +111,7 @@ public class SuperAttackSystem : EgoSystem<MovementComponent, AttackComponent,Da
 {
     public override void Update()
     {
-        ...
+        // ...
     }
 }
 
@@ -122,19 +123,19 @@ public class EgoInterface : MonoBehaviour
     void Start()
     {
         // Add Systems Here:
-    	EgoSystems.Add( new MovementSystem() );
-    	EgoSystems.Add( new AttackSystem() );
-    	EgoSystems.Add( new DashSystem() );
-    	EgoSystems.Add( new AttackSystem() );
-    	
-    	EgoSystems.Start();
-    	EgoEvents.Invoke();
+        EgoSystems.Add( new MovementSystem() );
+        EgoSystems.Add( new AttackSystem() );
+        EgoSystems.Add( new DashSystem() );
+        EgoSystems.Add( new AttackSystem() );
+        
+        EgoSystems.Start();
+        EgoEvents.Invoke();
     }
-
+    
     void Update()
     {
-	EgoSystems.Update();
-	EgoEvents.Invoke();
+        EgoSystems.Update();
+        EgoEvents.Invoke();
     }
 }
 ```
