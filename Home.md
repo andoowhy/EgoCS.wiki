@@ -8,3 +8,4 @@ To get an overview of EgoCS, please read the following EgoCS wiki pages in order
 * [[Systems]]
 * [[Events and the Event Queue]]
 * [[MonoBehavior Messages]]
+* [[EgoComponents and Component Queries]]
