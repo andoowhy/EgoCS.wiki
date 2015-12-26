@@ -1,5 +1,7 @@
 [[Why Use an Entity Component System]]
 
+[[Creating and Destroying GameObjects and Components]]
+
 [[Components]]
 
 [[Systems]]
