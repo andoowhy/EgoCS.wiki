@@ -40,12 +40,10 @@ using UnityEngine;
 
 public class ExampleSystem : EgoSystem<Rigidbody, BoxCollider, Example>
 {
-	public override void Start()
-	{
-		base.Start()
-		
-		// ...
-	}	
+    public override void Start()
+    {		
+        // ...
+    }	
 }
 ```
 
@@ -59,15 +57,15 @@ using UnityEngine;
 
 public class ExampleSystem : EgoSystem<Rigidbody, BoxCollider, Example>
 {
-	public override void Update()
-	{
-		// ...
-	}
+    public override void Update()
+    {
+        // ...
+    }
 	
-	public override void FixedUpdate()
-	{
-		// ...
-	}	
+    public override void FixedUpdate()
+    {
+        // ...
+    }	
 }
 ```
 
@@ -85,13 +83,13 @@ using UnityEngine;
 
 public class ExampleSystem : EgoSystem< ... >
 {
-	public override void Update()
-	{
-		for(var bundle in bundles)
-		{
-			// ...
-		}
+    public override void Update()
+    {
+        for(var bundle in bundles)
+        {
+            // ...
 	}
+    }
 }
 ```
 
