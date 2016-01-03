@@ -16,7 +16,7 @@ Ego.AddGameObject( go );
 
 // Or
 
-var go = Ego.AddGameObject( new GameObject() );
+var go = Ego.AddGameObject( new GameObject() ).gameObject;
 
 ```
 
@@ -31,12 +31,20 @@ var rigidbody = Ego.AddComponent<Rigidbody>( gameObject );
 
 ## Destroying GameObjects and Components
 
-EgoCS provides easy and type-safe replacements for Unity3D's `Destroy()`:
+EgoCS provides easy replacements for Unity3D's `Destroy()`.
+
+To destroy a GameObject, you can use a reference to the GameObject or its attached `EgoComponent`:
 
 ```C#
 // Destroy a GameObject:
 Ego.Destroy( gameObject );
 
-// Try to destroy a Component of a given on a GameObject:
+// Or:
+Ego.Destroy( egoComponent );
+
+To destroy a Component
+
+// Try to destroy a Component on a GameObject, you pass in a GameObject reference and specify the Component's type:
+```C#
 Ego.Destroy<Rigidbody>( gameObject )
 ```
