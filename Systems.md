@@ -28,7 +28,7 @@ public class ExampleSystem : EgoSystem<Rigidbody, BoxCollider, Example>
 }
 ```
 
-Here, `ExampleSystem` can update GameObjects with `Rigidbody`, `BoxCollider` and `Example` Components attached. For now, EgoCS Systems can only have 5 desired Components, but this limit will increase. Since every GameObject has a Transform Component, you do not need to specify `Transform` in `EgoSystem`.
+Here, `ExampleSystem` can update GameObjects with `Rigidbody`, `BoxCollider` and `Example` Components attached. For now, EgoCS Systems can only have 5 desired Components, but this limit will increase.
 
 ## Start()
 
@@ -48,8 +48,6 @@ public class ExampleSystem : EgoSystem<Rigidbody, BoxCollider, Example>
 	}	
 }
 ```
-
-Unlike typical MonoBehaviors, you must override `EgoSystem.Start()`. You must also immediately call `base.Start()` to ensure that the System is properly initialized and hooked up to EgoCS.
 
 ## Update() and FixedUpdate()
 
@@ -73,11 +71,9 @@ public class ExampleSystem : EgoSystem<Rigidbody, BoxCollider, Example>
 }
 ```
 
-You don't need to call `base.Update()` or `base.FixedUpdate()`. They are just empty methods to ensure that every System has valid `Update()` and `FixedUpdate()` methods.
-
 ## Bundles
 
-In a naive ECS implementation, on *every* frame, *every* System would check *every* GameObject if it has the System's desired Components. This would definitely incur a perfomance hit.
+In a naive ECS implementation, on *every* frame, *every* System would check *every* GameObject if it has the System's desired Components. This would definitely incur a performance hit.
 
 In EgoCS, each System only performs this massive query once at the start. When a System finds a GameObject with the desired Components attached, the Component references are stored in a Bundle, and that bundle is pushed into the System's Bundle List.
 
@@ -111,17 +107,16 @@ Bundles store their Component references in `component1, component2`, etc, in th
 // ExampleSystem.cs
 using UnityEngine;
 
-public class ExampleSystem : EgoSystem<Rigidbody, BoxCollider, Example>
+public class ExampleSystem : EgoSystem<Transform, Rigidbody, BoxCollider, Example>
 {
 	public override void Update()
 	{
 		for(var bundle in bundles)
 		{
-			Rigidbody rigidbody = bundle.component1;
-			BoxCollider boxCollider = bundle.component2;
-			Example example = bundle.component3;
-			
-			Tranform Tranform = bundle.transform;
+                        Tranform Tranform = bundle.component1;
+			Rigidbody rigidbody = bundle.component2;
+			BoxCollider boxCollider = bundle.component3;
+			Example example = bundle.component4;
 			EgoComponent egoComponent = bundle.egoComponent;
 			
 			// ...
