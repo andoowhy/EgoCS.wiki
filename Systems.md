@@ -88,7 +88,7 @@ public class ExampleSystem : EgoSystem< ... >
         for(var bundle in bundles)
         {
             // ...
-	}
+        }
     }
 }
 ```
