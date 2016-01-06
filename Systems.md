@@ -107,19 +107,19 @@ using UnityEngine;
 
 public class ExampleSystem : EgoSystem<Transform, Rigidbody, BoxCollider, Example>
 {
-	public override void Update()
-	{
-		for(var bundle in bundles)
-		{
-                        Tranform Tranform = bundle.component1;
-			Rigidbody rigidbody = bundle.component2;
-			BoxCollider boxCollider = bundle.component3;
-			Example example = bundle.component4;
-			EgoComponent egoComponent = bundle.egoComponent;
-			
-			// ...
-		}
-	}
+    public override void Update()
+    {
+        for(var bundle in bundles)
+        {
+            Tranform Tranform = bundle.component1;
+            Rigidbody rigidbody = bundle.component2;
+            BoxCollider boxCollider = bundle.component3;
+            Example example = bundle.component4;
+            EgoComponent egoComponent = bundle.egoComponent;
+
+            // ...
+        }
+    }
 }
 ```
 
