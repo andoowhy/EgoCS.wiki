@@ -58,8 +58,6 @@ public class BallCollisionSystem : EgoSystem<Ball>
 {
     public override void Start()
     {
-        base.Start();
-
         EgoEvents<CollisionEnterEvent>.AddHandler( Handle );
     }
 
