@@ -17,7 +17,6 @@ Next, add some `public` variables:
 using UnityEngine;
 using System.Collections;
 
-[DisallowMultipleComponent]
 public class ExampleComponent : MonoBehaviour
 {
     public float f;
