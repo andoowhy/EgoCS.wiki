@@ -99,7 +99,7 @@ Systems should not store any state, but the EgoCS-managed Bundles List is the on
 
 Like with updating GameObjects, there is no guaranteed order for Bundles in a System's Bundles List. You should not try to change the order, nor should your game logic depend on it.
 
-Bundles store their Component references in `component1, component2`, etc, in the order defined by `EgoSystem`'s Type Parameters. They also include the GameObject's attached `Transform` and `EgoComponent`.
+Bundles store their Component references in `component1, component2`, etc, in the order defined by `EgoSystem`'s Type Parameters. They also include the GameObject's attached `EgoComponent`.
 
 ```C#
 // ExampleSystem.cs
