@@ -38,9 +38,6 @@ To destroy a GameObject, you can use a reference to the GameObject or its attach
 ```C#
 // Destroy a GameObject:
 Ego.Destroy( gameObject );
-
-// Or:
-Ego.Destroy( egoComponent );
 ```
 
 To destroy a Component on a GameObject, you pass in a GameObject reference and specify the Component's type:
