@@ -129,13 +129,11 @@ public class EgoInterface : MonoBehaviour
         EgoSystems.Add( new AttackSystem() );
         
         EgoSystems.Start();
-        EgoEvents.Invoke();
     }
     
     void Update()
     {
         EgoSystems.Update();
-        EgoEvents.Invoke();
     }
 }
 ```
