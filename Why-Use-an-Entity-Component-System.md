@@ -126,7 +126,7 @@ public class EgoInterface : MonoBehaviour
         EgoSystems.Add( new MovementSystem() );
         EgoSystems.Add( new AttackSystem() );
         EgoSystems.Add( new DashSystem() );
-        EgoSystems.Add( new AttackSystem() );
+        EgoSystems.Add( new SuperAttackSystem() );
         
         EgoSystems.Start();
     }
