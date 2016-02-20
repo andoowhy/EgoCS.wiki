@@ -19,8 +19,8 @@ OnCollisionExit2D    | OnCollisionExit2DComponent  | CollisionExit2DEvent
 OnTriggerEnter       | OnTriggerEnterComponent     | TriggerEnterEvent
 OnTriggerStay        | OnTriggerStayComponent      | TriggerStayEvent
 OnTriggerExit        | OnTriggerExitComponent      | TriggerExitEvent
-OnTriggerEnter2D     | OnTriggerEnter2DComponent   | TriggerEnterEvent2D
-OnTriggerStay2D      | OnTriggerStay2DComponent    | TriggerStayEvent2D
-OnTriggerExit2D      | OnTriggerExit2DComponent    | TriggerExitEvent2D
+OnTriggerEnter2D     | OnTriggerEnter2DComponent   | TriggerEnter2DEvent
+OnTriggerStay2D      | OnTriggerStay2DComponent    | TriggerStay2DEvent
+OnTriggerExit2D      | OnTriggerExit2DComponent    | TriggerExit2DEvent
 
 For now, EgoCS only converts the common collision MonoBehavior Messages to EgoEvents, but more will be added in the future.
