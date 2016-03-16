@@ -56,7 +56,7 @@ Event Handlers run logic when events happen. For example, when a player wins the
 In EgoCS, Event Handlers are always private methods in Systems. Event Handler Methods must only accept one argument, an EgoCS Event Object, and must return `void`:
 
 ```C#
-// ExampleSystem.cs
+// ExampleEventSystem.cs
 
 public class ExampleEventSystem : EgoSystem
 {
@@ -70,7 +70,7 @@ public class ExampleEventSystem : EgoSystem
 Event Handler methods are registered with EgoCS by calling `EgoEvents<E>.AddHandler()` in the System's `Start()`, where the type `E` must be an `EgoEvent` and match the function argument of `Handle()`:
 
 ```C#
-// ExampleSystem.cs
+// ExampleEventSystem.cs
 
 public class ExampleEventSystem : EgoSystem
 {
@@ -90,7 +90,7 @@ public class ExampleEventSystem : EgoSystem
 It's recommended to name all Event Handler methods `Handle`. They can then be differentiated using their Event Object argument type via C# function overloading:
 
 ```C#
-// ExampleSystem.cs
+// ExampleEventSystem.cs
 
 public class ExampleEventSystem : EgoSystem
 {
@@ -118,7 +118,7 @@ public class ExampleEventSystem : EgoSystem
 An Event Handler Method has access to the System's Bundle List:
 
 ```C#
-// ExampleSystem.cs
+// ExampleEventSystem.cs
 
 public class ExampleEventSystem : EgoSystem<Example>
 {
@@ -145,7 +145,7 @@ Like how Event Handlers can only be methods in Systems, only Systems can create 
 To create an EgoCS Event, and to broadcast it to other Systems, create a new Event Object and pass it into `EgoEvents<E>.AddEvent()`, where type `E` matches the Event Object's type:
 
 ```C#
-// ExampleSystem.cs
+// ExampleEventSystem.cs
 public class ExampleEventSystem : EgoSystem
 {    
     public override void Update()
@@ -159,7 +159,7 @@ public class ExampleEventSystem : EgoSystem
 You can create events in a System's `Start()`, `Update()`, `FixedUpdate()` or even in Event Handler Methods. However, like in other Event-Driven programs, an Event Handler Method should NEVER create Event Object of the same type that it handles, as this might lead to an infinite loop:
 
 ```C#
-// ExampleSystem.cs
+// ExampleEventSystem.cs
 
 public class ExampleEventSystem : EgoSystem
 {    
