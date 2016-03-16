@@ -58,7 +58,7 @@ In EgoCS, Event Handlers are always private methods in Systems. Event Handler Me
 ```C#
 // ExampleSystem.cs
 
-public class ExampleEvent : EgoSystem
+public class ExampleEventSystem : EgoSystem
 {
     void Handle( ExampleEvent e )
     {
@@ -72,7 +72,7 @@ Event Handler methods are registered with EgoCS by calling `EgoEvents<E>.AddHand
 ```C#
 // ExampleSystem.cs
 
-public class ExampleEvent : EgoSystem
+public class ExampleEventSystem : EgoSystem
 {
     public override void Start()
     {      
@@ -92,7 +92,7 @@ It's recommended to name all Event Handler methods `Handle`. They can then be di
 ```C#
 // ExampleSystem.cs
 
-public class ExampleEvent : EgoSystem
+public class ExampleEventSystem : EgoSystem
 {
     public override void Start()
     {        
@@ -120,7 +120,7 @@ An Event Handler Method has access to the System's Bundle List:
 ```C#
 // ExampleSystem.cs
 
-public class ExampleEvent : EgoSystem<Example>
+public class ExampleEventSystem : EgoSystem<Example>
 {
     public override void Start()
     {
@@ -146,7 +146,7 @@ To create an EgoCS Event, and to broadcast it to other Systems, create a new Eve
 
 ```C#
 // ExampleSystem.cs
-public class ExampleEvent : EgoSystem
+public class ExampleEventSystem : EgoSystem
 {    
     public override void Update()
     {
@@ -161,7 +161,7 @@ You can create events in a System's `Start()`, `Update()`, `FixedUpdate()` or ev
 ```C#
 // ExampleSystem.cs
 
-public class ExampleEvent : EgoSystem
+public class ExampleEventSystem : EgoSystem
 {    
     void Handle( ExampleEvent e )
     {
