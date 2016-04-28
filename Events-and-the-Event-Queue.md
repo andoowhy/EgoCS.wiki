@@ -115,7 +115,7 @@ public class ExampleEventSystem : EgoSystem
 }
 ```
 
-Event Handler methods can iterate over the System's GameObjects:
+Event Handler methods can of course iterate over the System's GameObjects:
 
 ```C#
 // ExampleEventSystem.cs
