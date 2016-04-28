@@ -123,11 +123,13 @@ public class EgoInterface : MonoBehaviour
     void Start()
     {
         // Add Systems Here:
-        EgoSystems.Add( new MovementSystem() );
-        EgoSystems.Add( new AttackSystem() );
-        EgoSystems.Add( new DashSystem() );
-        EgoSystems.Add( new SuperAttackSystem() );
-        
+        EgoSystems.Add(
+            new MovementSystem(),
+            new AttackSystem(),
+            new DashSystem(),
+            new SuperAttackSystem() );
+        );
+
         EgoSystems.Start();
     }
     
