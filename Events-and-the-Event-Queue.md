@@ -115,7 +115,7 @@ public class ExampleEventSystem : EgoSystem
 }
 ```
 
-An Event Handler Method has access to the System's Bundle List:
+Event Handler methods can iterate over the System's GameObjects:
 
 ```C#
 // ExampleEventSystem.cs
@@ -129,10 +129,10 @@ public class ExampleEventSystem : EgoSystem<Example>
     
     void Handle( ExampleEvent )
     {
-        for( var bundle in bundles )
+        ForEachGameObject( ( EgoComponent ego, Example example ) =>
         {
-            // ...    
-        }    
+            // ...
+        }   
     }
 }
 ```
