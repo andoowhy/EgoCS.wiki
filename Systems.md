@@ -71,9 +71,9 @@ public class ExampleSystem : EgoSystem<Rigidbody, BoxCollider, Example>
 
 ## ForEachGameObject()
 
-`ForEachGameObject()` iterates over the System's GameObjects, and automatically grabs & separates the GameObject's attached `EgoComponent` and the System's desired Components.
+`ForEachGameObject()` iterates over each relevant GameObject, and automatically gets its attached `EgoComponent` and every Component desired by the System.
 
-`ForEachGameObject()` has one argument, a [lambda](https://msdn.microsoft.com/en-CA/library/bb397687.aspx) callback which is invoked for each GameObject:
+`ForEachGameObject()` has one argument, a [lambda](https://msdn.microsoft.com/en-CA/library/bb397687.aspx) callback, which is invoked for each relevant GameObject:
 
 ```C#
 // ExampleSystem.cs
@@ -109,4 +109,4 @@ public class ExampleSystem : EgoSystem<Rigidbody, BoxCollider, Example>
 }
 ```
 
-You can safely call `ForEachGameObject()` anywhere in a System: `Start()`, `Update()`, `FixedUpdate()`, Event Handler methods, and Helper methods. You should NEVER nest `ForEachGameObject()`calls.
+You can safely call `ForEachGameObject()` anywhere in a System: `Start()`, `Update()`, `FixedUpdate()`, Event Handler methods, and Helper methods. NOTE: you should NEVER nest `ForEachGameObject()`calls.
