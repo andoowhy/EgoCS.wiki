@@ -120,8 +120,9 @@ Event Handler methods can of course iterate over the System's GameObjects:
 ```C#
 // ExampleEventSystem.cs
 
-public class ExampleEventSystem : EgoSystem<Example>
-{
+public class ExampleEventSystem : EgoSystem<
+    EgoSystem<Example>
+>{
     public override void Start()
     {
         EgoEvents<Example1Event>.AddHandler( Handle );

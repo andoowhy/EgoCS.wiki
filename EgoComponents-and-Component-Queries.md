@@ -22,7 +22,7 @@ if( egoComponent.HasComponents<Rigidbody, BoxCollider, ExampleComponent>() )
 
 When you pass multiple Component types into `HasComponents<...>()`, it will only return `true` if *all* of the specified Component types are attached to the GameObject.
 
-You can check if a GameObject has certain Components *and* get references to them if it does, all in one shot using `TryGetComponents<...>()`, where the type parameters are Component types:
+You can check if a GameObject has certain Components *and* get references to them if it does, all in one shot using `TryGetComponents<...>()`:
 
 ```C#
 var egoComponent = gameObject.GetComponent<EgoComponent>();
@@ -32,13 +32,13 @@ BoxCollider boxCollider;
 Example example;
 
 // One Component
-if( egoComponent.TryGetComponents<Rigidbody>( out rigidbody ) )
+if( egoComponent.TryGetComponents( out rigidbody ) )
 {
     rigidbody.AddForce( Vector3.up );
 }
 
 // Multiple Components
-if( egoComponent.TryGetComponents<Rigidbody, BoxCollider, Example>( out rigidbody, out boxCollider, out example ) )
+if( egoComponent.TryGetComponents( out rigidbody, out boxCollider, out example ) )
 {
     rigidbody.AddForce( Vector3.down );
     
@@ -46,7 +46,9 @@ if( egoComponent.TryGetComponents<Rigidbody, BoxCollider, Example>( out rigidbod
 }
 ```
 
-The Component references sent `out` must be in the same order and match the specified Component type parameters. Like with `HasComponents<...>()`, `TryGetComponents<...>()` will only return `true`, and send `out` Component references if *all* of the specified Component types are attached to the GameObject.
+You don't need to specify the type parameters for `TryGetComponents<...>()` since the compiler can infer them from the function parameters.
+
+Like with `HasComponents<...>()`, `TryGetComponents<...>()` will only return `true`, and send `out` Component references if *all* of the specified Component types are attached to the GameObject.
 
 For now, `HasComponents<...>()` and `TryGetComponents<...>()` only support querying up to 5 Component types at once. This limit will be increased soon.
 
@@ -54,7 +56,7 @@ These methods are especially useful for collision detection, as they let you qui
 
 ```C#
 // Let's say we're making a Breakout clone:
-public class BallCollisionSystem : EgoSystem<Ball>
+public class BallCollisionSystem : EgoSystem
 {
     public override void Start()
     {

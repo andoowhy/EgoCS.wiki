@@ -1,10 +1,12 @@
 [[Why Use an Entity Component System]]
 
-[[Creating and Destroying GameObjects and Components]]
-
 [[Components]]
 
-[[Systems]]
+[[Systems and Constraints]]
+
+[[Creating and Destroying GameObjects and Components]]
+
+[[Manipulating the GameObject Hierarchy]]
 
 [[Events and the Event Queue]]
 

@@ -80,8 +80,9 @@ We can easily translate this rigid, highly-coupled `PlayerComponent` into EgoCS:
 
 ```C#
 // MovementSystem.cs
-public class MovementSystem : EgoSystem<MovementComponent>
-{
+public class MovementSystem : EgoSystem<
+    EgoConstraint<MovementComponent>
+>{
     public override void Update()
 	{
 		// ...	
@@ -89,8 +90,9 @@ public class MovementSystem : EgoSystem<MovementComponent>
 }
 
 // AttackSystem.cs
-public class AttackSystem : EgoSystem<AttackComponent>
-{
+public class AttackSystem : EgoSystem<
+    EgoConstraint<AttackComponent>
+>{
     public override void Update()
     {
         // ...
@@ -98,8 +100,9 @@ public class AttackSystem : EgoSystem<AttackComponent>
 }
 
 // DashSystem.cs
-public class DashSystem : EgoSystem<DashComponent>
-{
+public class DashSystem : EgoSystem<
+    EgoConstraint<DashComponent>
+>{
     public override void Update()
     {
         // ...	
@@ -107,8 +110,9 @@ public class DashSystem : EgoSystem<DashComponent>
 }
 
 // SuperAttackSystem.cs
-public class SuperAttackSystem : EgoSystem<MovementComponent, AttackComponent,DashComponent>
-{
+public class SuperAttackSystem : EgoSystem<
+    EgoConstraint<MovementComponent, AttackComponent, DashComponent>
+>{
     public override void Update()
     {
         // ...
