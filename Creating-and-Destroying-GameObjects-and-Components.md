@@ -2,7 +2,7 @@ EgoCS has functions for creating and destroying GameObjects and Components at ru
 
 ## Creating GameObjects
 
-You can create or instantiate GameObjects in code as usual:
+You can create GameObjects at runtime as usual:
 
 ```C#
 var go = new GameObject();
@@ -13,6 +13,12 @@ But, you will also need to add them to EgoCS:
 ```C#
 var go = new GameObject();
 Ego.AddGameObject( go );
+```
+
+You can also Instantiate GameObjects from a prefab reference, but you must still add them to EgoCS:
+
+```C#
+Ego.AddGameObject( Object.Instantiate<GameObject>( prefab ) );
 ```
 
 Note that `Ego.AddGameObject()` does not return the new GameObject. Instead, it returns an `EgoComponent` that gets attached to the new GameObject automatically by EgoCS. `EgoComponents` are just `MonoBehaviours`, so you can get the new GameObject like so:
