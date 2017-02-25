@@ -202,13 +202,13 @@ public class EgoInterface: MonoBehaviour
             ...
         );
 
-	EgoEvents.AddFront<ExampleFrontEvent1>();
-	EgoEvents.AddFront<ExampleFrontEvent2>();
-	EgoEvents.AddFront<ExampleFrontEvent3>();
-	
-	EgoEvents.AddEnd<ExampleEndEvent1>();
-	EgoEvents.AddEnd<ExampleEndEvent2>();
-	EgoEvents.AddEnd<ExampleEndEvent3>();
+        EgoEvents.AddFront<ExampleFrontEvent1>();
+        EgoEvents.AddFront<ExampleFrontEvent2>();
+        EgoEvents.AddFront<ExampleFrontEvent3>();
+
+        EgoEvents.AddEnd<ExampleEndEvent1>();
+        EgoEvents.AddEnd<ExampleEndEvent2>();
+        EgoEvents.AddEnd<ExampleEndEvent3>();
 
     }
     ...
