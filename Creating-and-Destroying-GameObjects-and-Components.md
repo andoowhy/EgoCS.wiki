@@ -31,7 +31,7 @@ More info here: [[EgoComponents and Component Queries]]
 
 ## Creating Components
 
-`Ego.AddComponent<C>( gameObject )` replaces `gameObject.AddComponent<C>()`:
+`Ego.AddComponent<C>( egoComponent)` replaces `egoComponent.gameObject.AddComponent<C>()`:
 
 ```C#
 //var rigidbody = gameObject.AddComponent<Rigidbody>();
