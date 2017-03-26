@@ -31,11 +31,11 @@ More info here: [[EgoComponents and Component Queries]]
 
 ## Creating Components
 
-`Ego.AddComponent<C>( egoComponent)` replaces `egoComponent.gameObject.AddComponent<C>()`:
+`Ego.AddComponent<C>( gameObject.GetComponent<EgoComponent>())` replaces `gameObject.AddComponent<C>()`:
 
 ```C#
 //var rigidbody = gameObject.AddComponent<Rigidbody>();
-var rigidbody = Ego.AddComponent<Rigidbody>( gameObject );
+var rigidbody = Ego.AddComponent<Rigidbody>( gameObject.GetComponent<EgoComponent>() );
 ```
 
 ## Destroying GameObjects and Components
