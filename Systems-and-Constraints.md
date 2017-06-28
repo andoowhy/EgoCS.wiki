@@ -109,7 +109,7 @@ public class ExampleSystem : EgoSystem<
         constraint.ForEachGameObject( ( egoComponent, transform, rigidbody, example ) =>
         {
             //...   
-        };
+        } );
     }
 }
 ```
