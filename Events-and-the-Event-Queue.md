@@ -133,7 +133,7 @@ public class ExampleEventSystem : EgoSystem<
         constraint.ForEachGameObject( ( EgoComponent ego, Example example ) =>
         {
             // ...
-        }   
+        } );
     }
 }
 ```
