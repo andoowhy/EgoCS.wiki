@@ -20,7 +20,7 @@ OnMouseDown()        | OnMouseDownComponent        | MouseDownEvent
 OnMouseDrag()        | OnMouseDragComponent        | MouseDragEvent
 OnMouseEnter()       | OnMouseEnterComponent       | MouseEnterEvent
 OnMouseExit()        | OnMouseExitComponent        | MouseExitEvent
-OnMouseUp()          | OnMouseUpComponent          | OnMouseUpEvent
+OnMouseUp()          | OnMouseUpComponent          | MouseUpEvent
 OnMouseUpAsButton()  | OnMouseUpAsButtonComponent  | MouseUpAsButtonEvent
 OnTriggerStay()      | OnTriggerStayComponent      | TriggerStayEvent
 OnTriggerExit()      | OnTriggerExitComponent      | TriggerExitEvent
