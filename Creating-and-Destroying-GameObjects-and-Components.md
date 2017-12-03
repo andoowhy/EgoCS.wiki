@@ -46,11 +46,11 @@ Destroying GameObjects is simple:
 
 ```C#
 // Destroy a GameObject:
-Ego.Destroy( gameObject );
+Ego.DestroyGameObject( egoComponent );
 ```
 
-To destroy a Component attached to GameObject, you pass in a GameObject reference and specify the Component's type:
+To destroy a Component attached to GameObject, you pass in an EgoComponent reference and specify the Component's type:
 ```C#
-// Try to Destroy the Rigidbody attached to the GameObject:
-Ego.Destroy<Rigidbody>( gameObject )
+// Try to Destroy the Rigidbody attached to the egoComponent's GameObject:
+Ego.DestroyComponent<Rigidbody>( egoComponent )
 ```
